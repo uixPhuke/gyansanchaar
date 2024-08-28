@@ -1,0 +1,32 @@
+const mongoose = require('mongoose')
+
+const UserSchema = new mongoose.Schema({
+    fName: {
+        type: String,
+        required:true
+    },
+    lName: {
+        type: String,
+        required:true
+    },
+    email: {
+        type: String,
+        unique:true
+    },
+    password: {
+        type: String,
+        required:true
+    },
+    phone: {
+        type: String,
+        unique:true
+    },
+   
+    image: {
+        type:String
+    }
+}, {
+    timestamps:true
+})
+
+module.exports =mongoose.model('Users',UserSchema)
